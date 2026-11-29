@@ -1,0 +1,38 @@
+/* An isolated body keeps negative decorative layers above the html paper,
+   below ordinary content, and out of existing navigation/chat stacking. */
+body.wavefield-active {
+  isolation: isolate;
+  background: transparent;
+}
+.wavefield-canvas,
+.wavefield-scrim {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wavefield-canvas { z-index: -2; }
+.wavefield-scrim {
+  z-index: -1;
+  /* A soft left reading column, not a veil across the entire viewport.
+     The lower half and right edge retain the full contour contrast. */
+  background: radial-gradient(ellipse 42% 36% at 29% 34%,
+    color-mix(in srgb, var(--bg) 48%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 28%, transparent) 48%,
+    transparent 100%);
+}
+/* Only full-width section paper is thinned; cards and tuft banners retain
+   their own surfaces. All overrides are scoped to successful activation. */
+body.wavefield-active :is(section.sim-showcase, section.publications,
+  section.grants, section.supervision, section.courses, section.gallery,
+  section.contact, section.blog, section.blog-article) {
+  background: transparent;
+}
+body.wavefield-active .v3-research {
+  background: color-mix(in srgb, var(--bg-sunk) 15%, transparent);
+}
+@media print {
+  .wavefield-canvas, .wavefield-scrim { display: none; }
+  body.wavefield-active { background: var(--bg); }
+}
